@@ -1,4 +1,3 @@
-
 <?php
 
 namespace App\Models;
@@ -17,11 +16,17 @@ class Urun extends Model
         'aciklama',
         'fiyat',
         'stok_miktari',
+        'satici_id',
     ];
 
     public function kategori()
     {
         return $this->belongsTo(Kategori::class, 'kategori_id');
+    }
+
+    public function satici()
+    {
+        return $this->belongsTo(Kullanici::class, 'satici_id');
     }
 
     public function sepetDetaylari()
