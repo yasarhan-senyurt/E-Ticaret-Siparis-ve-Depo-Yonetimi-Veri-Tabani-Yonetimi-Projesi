@@ -1,11 +1,13 @@
--- E-Ticaret Siparis ve Depo Yonetimi
+
+-- E-Ticaret Sipariş ve Depo Yönetimi
 
 CREATE TABLE Kullanicilar (
     kullanici_id INT AUTO_INCREMENT PRIMARY KEY,
     ad VARCHAR(50) NOT NULL,
     soyad VARCHAR(50) NOT NULL,
     email VARCHAR(100) NOT NULL,
-    sifre VARCHAR(255) NOT NULL
+    sifre VARCHAR(255) NOT NULL,
+    rol VARCHAR(20) NOT NULL DEFAULT 'musteri'
 );
 
 CREATE TABLE Kategoriler (
@@ -70,3 +72,4 @@ CREATE TABLE Siparis_Detaylari (
     FOREIGN KEY (siparis_id) REFERENCES Siparisler(siparis_id),
     FOREIGN KEY (urun_id) REFERENCES Urunler(urun_id)
 );
+
