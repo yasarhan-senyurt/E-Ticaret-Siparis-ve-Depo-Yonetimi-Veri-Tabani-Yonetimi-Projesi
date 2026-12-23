@@ -1,104 +1,87 @@
-E-Ticaret Sipariş ve Depo Yönetimi
+ E-Ticaret Sipariş ve Depo Yönetimi
 
-Proje Hakkında;
+ Proje Hakkında
 
-Bu proje, bir e-ticaret sisteminde kullanıcıların ürünleri inceleyebilmesi, ürünleri sepetlerine ekleyebilmesi ve sipariş oluşturabilmesi amacıyla geliştirilecek bir E-Ticaret Sipariş ve Depo Yönetimi uygulamasıdır. Proje kapsamında veritabanı işlemleri ile kullanıcı arayüzü birbirinden ayrılmış bir yapı içerisinde geliştirilecektir. Uygulama tarafında Laravel, veritabanı tarafında ise MySQL kullanılacaktır. Projenin geliştirme ve çalışma ortamlarının daha düzenli, taşınabilir ve birbirinden izole şekilde yönetilebilmesi amacıyla Docker kullanılacaktır. Uygulama, iki ayrı container üzerinden çalışacak şekilde planlanmıştır.
-Kullanılan Teknolojiler;
+Bu projeyi Laravel ve MySQL kullanarak geliştirdim. Amacım, kullanıcıların ürünleri inceleyebildiği, sepetine ürün ekleyebildiği ve satıcıların kendi ürünlerini
+yönetebildiği basit bir e-ticaret sistemi oluşturmaktı.
 
-Laravel: Uygulama ve kullanıcı arayüzünün geliştirilmesi
+Projede müşteri ve satıcılar için ayrı giriş ve kayıt bölümleri bulunuyor. Sisteme girerken müşteri veya satıcı olarak devam edilebiliyor. Daha önce hesabı olmayan
+kullanıcılar da ilgili bölümden yeni hesap oluşturabiliyor.
 
-PHP: Laravel uygulamasının programlama dili
+Müşteriler ürünleri görüntüleyip sepetlerine ekleyebiliyor. Satıcılar da kendi hesapları üzerinden ürün ve kategori işlemlerini yapabiliyor.
 
-MySQL: İlişkisel veritabanı yönetim sistemi
+Ayrıca sisteme birden fazla satıcı eklenebilecek şekilde çalıştım. Her satıcı yalnızca kendi ürünlerini ve kategorilerini yönetebiliyor. Müşteriler ise bütün satıcıların ürünlerini görebiliyor.
 
-Docker: Uygulama ve veritabanı çalışma ortamlarının oluşturulması
+ Kullanılan Teknolojiler
 
-Git / GitHub: Projenin sürüm kontrolü ve paylaşılması
+Projeyi geliştirirken Laravel ve PHP kullandım. Veritabanı işlemleri için MySQL tercih ettim. Uygulamanın ve veritabanının ayrı ortamlarda çalışması için Docker ve Docker Compose kullandım. Projedeki değişiklikleri takip etmek ve kodları paylaşmak için de Git ve GitHub kullandım.
 
-Projenin İşleyiş Hikâyesi;
+ Projenin İşleyişi
 
-Sistemin işleyişi bir kullanıcının e-ticaret platformuna giriş yapmasıyla başlamaktadır.
+Sisteme giren kullanıcı, müşteri veya satıcı olarak devam edebiliyor. Hesabı olmayan kullanıcılar müşteri veya satıcı kayıt bölümünden yeni hesap oluşturabiliyor. Kayıt olduktan sonra kendi hesaplarıyla giriş yapabiliyorlar.
 
-Kullanıcı sisteme giriş yaptıktan sonra ürünleri ve ürünlerin ait olduğu kategorileri görüntüleyebilir. Her ürünün adı, açıklaması, fiyatı ve mevcut stok miktarı sistemde tutulmaktadır.
+Müşteriler giriş yaptıktan sonra mağazadaki ürünleri ve kategorileri görüntüleyebiliyor. Satın almak istedikleri ürünleri sepetlerine ekleyebiliyor, ürün adetlerini değiştirebiliyor veya sepetlerinden ürün çıkarabiliyor. Sepet işlemleri kullanıcıya ait olacak şekilde veritabanında tutuluyor.
 
-Kullanıcı satın almak istediği bir ürünü sepetine eklediğinde, sistem kullanıcının sepetini ve sepette bulunan ürünün miktarını kayıt altına alır. Kullanıcı isterse sepetindeki ürünlerin adetlerini değiştirebilir veya ürünleri sepetinden çıkarabilir.
+Satıcılar kendi panellerinden ürün ve kategori ekleyebiliyor, mevcut ürünlerini güncelleyebiliyor veya silebiliyor. Bir satıcının eklediği ürün diğer satıcının yönetim panelinde görünmüyor. Ancak müşteriler mağazadaki bütün satıcıların ürünlerini görebiliyor.
 
-Kullanıcı alışverişini tamamlamak istediğinde sipariş oluşturma aşamasına geçer. Bu aşamada kullanıcının kayıtlı teslimat adreslerinden biri seçilir ve sepette bulunan ürünler siparişe dönüştürülür.
+Sipariş ve stok işlemleri için de gerekli yapıları oluşturdum. Siparişlerde ürünün miktarı ve sipariş anındaki fiyatının saklanmasını sağladım. Böylece ürünün fiyatı daha sonra değişse bile sipariş kaydındaki eski fiyat korunabiliyor.
 
-Sipariş oluşturulduğunda, siparişin hangi kullanıcıya ait olduğu, hangi adrese gönderileceği, sipariş tarihi, sipariş durumu ve toplam tutarı kayıt altına alınır.
+ Veritabanı Yapısı
 
-Sipariş içerisindeki her ürün için ayrıca ürünün sipariş verildiği andaki miktarı ve birim fiyatı tutulur. Böylece ilerleyen zamanda ürünün güncel fiyatı değişse bile geçmiş siparişin hangi fiyat üzerinden oluşturulduğu korunmuş olur.
+Projede toplam 8 SQL tablosu bulunuyor. Bu tablolar kullanıcı, ürün, kategori, sepet ve sipariş işlemlerini birbirine bağlı şekilde tutuyor.
 
-Sipariş oluşturulmasının ardından ürünün stok miktarı güncellenerek mevcut stok takip edilir. Siparişin durumu sistem üzerinden takip edilebilir ve sipariş süreci farklı durumlara göre yönetilebilir.
+- Kullanicilar: Sisteme kayıt olan müşterilerin ve satıcıların bilgilerini tutuyor. E-posta, şifre ve kullanıcı rolü gibi bilgiler burada bulunuyor.
+  
+- Kategoriler: Ürünlerin kategorilere ayrılmasını sağlıyor. Her kategori ilgili satıcıya bağlı olarak tutuluyor.
 
-Bu şekilde sistem; ürünün sisteme eklenmesinden, kullanıcının ürünü sepete eklemesine, sipariş oluşturmasına ve stok miktarının güncellenmesine kadar olan temel e-ticaret sürecini veritabanı üzerinden yönetmeyi amaçlamaktadır.
+- Urunler: Ürün adı, açıklaması, fiyatı ve stok miktarı gibi bilgileri içeriyor. Ürünler hem bir kategoriye hem de ilgili satıcıya bağlı.
 
-Veritabanı Yapısı;
+- Sepetler: Kullanıcıların alışveriş sepeti bilgilerini tutuyor.
 
-Projede toplam 8 adet ilişkisel SQL tablosu kullanılacaktır.
+- Sepet_Detaylari: Sepette hangi ürünün bulunduğunu ve kaç adet eklendiğini kaydediyor.
 
-1. Kullanicilar
+- Siparisler: Oluşturulan siparişlerin kullanıcı, tarih, durum ve toplam tutar gibi bilgilerini tutuyor.
 
-Sistemde kayıtlı kullanıcıların temel bilgilerini ve kullanıcı rollerini tutar.
+- Siparis_Detaylari: Sipariş içerisindeki ürünleri, miktarlarını ve sipariş anındaki fiyatlarını saklıyor.
 
-Örneğin kullanıcı adı, soyadı, e-posta adresi, şifre ve rol bilgileri bu tabloda tutulacaktır.
+- Adresler: Kullanıcıların teslimat adreslerini tutmak için oluşturuldu.
 
-2. Kategoriler
+  Docker Yapısı ve Proje Mimarisi
 
-Ürünlerin belirli kategoriler altında sınıflandırılmasını sağlar.
+Projeyi Docker kullanarak çalışacak şekilde ayarladım. Uygulama ve veritabanı aynı ortamda değil, iki ayrı container içerisinde çalışıyor.
 
-Örneğin elektronik, giyim veya kitap gibi ürün kategorileri bu tabloda tutulabilir.
+Laravel container'ı uygulamanın çalışmasını sağlıyor. MySQL container'ında ise projenin veritabanı bulunuyor. İki container Docker ağı üzerinden birbirine
 
-3. Urunler
+bağlanıyor.
 
-Sistemde satışa sunulan ürünlerin bilgilerini tutar.
+Container'ları birlikte başlatmak ve yönetmek için Docker Compose kullandım. Bu sayede projeyi başka bir bilgisayarda da gerekli ortam hazırlandıktan sonra
 
-Ürün adı, açıklaması, fiyatı ve stok miktarı gibi bilgiler bu tabloda bulunacaktır. Her ürün aynı zamanda bir kategoriyle ilişkilendirilecektir.
+çalıştırmak mümkün oluyor.
 
-4. Sepetler
+  Projeyi Çalıştırmak İçin
 
-Kullanıcıların alışveriş sırasında kullandıkları sepet bilgilerini tutar.
+Öncelikle Docker Desktop'ın açık olması gerekiyor. Proje klasöründe aşağıdaki komut çalıştırılarak container'lar başlatılabilir.
 
-Sepetin hangi kullanıcıya ait olduğu ve oluşturulma tarihi gibi bilgiler burada saklanacaktır.
+`docker compose up -d`
 
-5. Sepet_Detaylari
+Daha sonra uygulamaya tarayıcıdan `http://localhost:8000` adresi üzerinden ulaşılabilir.
 
-Sepette bulunan ürünlerin detaylarını tutar.
+ Test Hesapları
 
-Hangi sepette hangi ürünün bulunduğu ve o üründen kaç adet olduğu bu tabloda saklanacaktır.
+Projeyi denemek için aşağıdaki hesaplar kullanılabilir.
 
-6. Siparisler
+Satıcı
 
-Kullanıcıların oluşturduğu siparişlerin temel bilgilerini tutar.
+E-posta: satici@gmail.com
 
-Siparişin hangi kullanıcıya ait olduğu, hangi adrese gönderileceği, sipariş tarihi, sipariş durumu ve toplam tutar gibi bilgiler burada tutulacaktır.
+Şifre: 12345678
 
-7. Siparis_Detaylari
+Müşteri
 
-Bir siparişin içerisinde bulunan ürünlerin detaylarını tutar.
+E-posta: senyurtyasarhan247@gmail.com
 
-Siparişte bulunan ürün, ürünün miktarı ve sipariş oluşturulduğu andaki birim fiyatı bu tabloda saklanacaktır.
+Şifre: 12345678
 
-8. Adresler
+Bu hesaplar yerine giriş ekranlarındaki kayıt bölümlerinden yeni müşteri veya satıcı hesabı da oluşturulabilir.
 
-Kullanıcıların teslimat adreslerini tutar.
 
-Bir kullanıcı sisteme birden fazla adres ekleyebilir ve sipariş oluştururken kullanacağı teslimat adresini seçebilir.
-
-Docker Yapısı ve Proje Mimarisi;
-
-Proje, uygulama ve veritabanı katmanlarının birbirinden ayrıldığı bir mimari yapıda geliştirilecektir. Çalışma ortamının izole ve taşınabilir olması amacıyla Docker kullanılacaktır.
-
-Proje içerisinde iki container bulunacaktır:
-
-Laravel Container: Uygulamanın ve kullanıcı arayüzünün çalıştığı katmandır.
-
-MySQL Container: Projenin veritabanının ve 8 SQL tablosunun bulunduğu katmandır.
-
-İki container aynı Docker ağı içerisinde çalışacak ve birbirleriyle bu ağ üzerinden iletişim kuracaktır. Laravel container'ı, veritabanı işlemlerini gerçekleştirmek için MySQL container'ına bağlanacaktır.
-
-Genel yapı;
-
-Kullanıcı → Laravel Container ↔ MySQL Container
-
-Container'ların oluşturulması ve birlikte yönetilmesi Docker Compose üzerinden gerçekleştirilecektir.
